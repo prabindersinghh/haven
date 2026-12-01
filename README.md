@@ -270,7 +270,7 @@ classDiagram
 
 ## ✦ Inside Awaaz
 
-Awaaz was the flagship feature of **NeuroTrace**, our post-stroke recovery system (Top 5 nationally out of 39,843+ applications, Samsung Solve for Tomorrow 2026). It reframes the problem from *"transcribe any speech"* to *"recognise this person's everyday intents"*: closed-set intent recognition with a confirmation step.
+Awaaz began as the flagship feature of our earlier post-stroke recovery project (Top 5 nationally out of 39,843+ applications, Samsung Solve for Tomorrow 2026). It reframes the problem from *"transcribe any speech"* to *"recognise this person's everyday intents"*: closed-set intent recognition with a confirmation step.
 
 ```mermaid
 flowchart LR
@@ -295,7 +295,7 @@ interface AwaazEngine {
 }
 ```
 
-| | Reference engine (in this repo) | Production Awaaz (NeuroTrace) |
+| | Reference engine (in this repo) | Production Awaaz |
 |---|---|---|
 | Input | Browser speech recogniser hypotheses (up to 5) | The member's own voice |
 | Model | Ranks the closed phrase bank by text evidence | Speaker-dependent, learned from the member's consented recordings |

@@ -1,7 +1,7 @@
 // Awaaz engine interface and the open reference implementation shipped in this repository.
 //
 // The production Awaaz engine (speaker-dependent matching against each user's own enrolled
-// recordings, from the NeuroTrace project) is proprietary and not included here. It plugs in
+// recordings) is proprietary and not included here. It plugs in
 // behind the same AwaazEngine interface. The reference engine below uses the browser's speech
 // recogniser for hypotheses and ranks them against the closed phrase bank, keeping the same
 // product contract: propose the top 3, abstain when unsure, never send without confirmation.
