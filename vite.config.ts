@@ -7,6 +7,8 @@ import { createApi, loadConfig } from './server/api.js';
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
+    // HAVEN_BASE lets the app be hosted under a sub-path (see scripts/build-embed.mjs).
+    base: process.env.HAVEN_BASE ?? '/',
     plugins: [
       react(),
       {
@@ -17,6 +19,6 @@ export default defineConfig(({ mode }) => {
         },
       },
     ],
-    build: { target: 'es2020', sourcemap: true, chunkSizeWarningLimit: 1100 },
+    build: { target: 'es2020', sourcemap: process.env.HAVEN_SOURCEMAP !== 'false', chunkSizeWarningLimit: 1100 },
   };
 });

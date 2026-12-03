@@ -46,7 +46,12 @@ export function validateSession(body) {
   return { name, role, lang };
 }
 
-export function createApi(config = loadConfig(), deps = {}) {
+/**
+ * Creates the session operation: validate the profile, issue a Nexconn access token and
+ * make sure the user is in the dispatch room. Shared by the Node server, the Vite dev
+ * server and the Vercel function (server/vercel.js).
+ */
+export function createSessionHandler(config = loadConfig(), deps = {}) {
   const client = config.configured
     ? deps.client ?? new NexconnPlatformClient({ appKey: config.appKey, appSecret: config.appSecret, region: config.region })
     : null;
@@ -66,7 +71,7 @@ export function createApi(config = loadConfig(), deps = {}) {
     }
   }
 
-  async function session(body) {
+  return async function session(body) {
     const v = validateSession(body);
     if (v.error) return { status: 400, json: { error: v.error } };
     const userId = toUserId(v.role, v.name);
@@ -83,7 +88,11 @@ export function createApi(config = loadConfig(), deps = {}) {
     } catch (err) {
       return { status: 502, json: { error: `Nexconn platform error: ${err.message}` } };
     }
-  }
+  };
+}
+
+export function createApi(config = loadConfig(), deps = {}) {
+  const session = createSessionHandler(config, deps);
 
   /** Node-style (req, res, next) middleware usable by Vite and by the production server. */
   return async function handler(req, res, next) {

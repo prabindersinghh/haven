@@ -7,6 +7,8 @@ import { Logo } from './components/Logo';
 import type { Lang, Profile, Role, Session } from './types';
 
 const PROFILE_KEY = 'haven.profile.v1';
+/** Session endpoint; overridden when Haven is hosted under another site (scripts/build-embed.mjs). */
+const SESSION_URL: string = import.meta.env.VITE_HAVEN_API ?? '/api/session';
 
 interface Stored {
   profile: Profile;
@@ -14,7 +16,7 @@ interface Stored {
 }
 
 async function startSession(v: { name: string; role: Role; lang: Lang }): Promise<Stored> {
-  const res = await fetch('/api/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) });
+  const res = await fetch(SESSION_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) });
   const json = await res.json();
   if (!res.ok) throw new Error(json.error ?? `Server error ${res.status}`);
   const session = json as Session;
